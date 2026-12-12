@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TIME MAGIC — Час бути собою (Київ · Калинівка)</title>
+<meta name="claude:search" content="Інтерактивний сайт-платформа TIME MAGIC з трьома брендованими розділами: SPACE у Києві, STUDIO у Калинівці та освітньо-подієва платформа ART STUDIO WOW CLUB. Під час прокрутки змінюються кольори, шрифти й логотип, а перехід між брендами супроводжується анімацією. Є дев’ять творчих напрямів за дверима, адреси студій та форма передзапису.">
+<meta name="description" content="Інтерактивний сайт мережі творчих просторів TIME MAGIC у Києві та Калинівці: 9 напрямів творчого розвитку, магічні двері з тіньовими сценами, дві локації та передзапис на відкриття.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Rubik:wght@500;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--teal:#065F5F;--yellow:#FCD93F;--mint:#B5E0D8;--bg:#065F5F;--fg:#fff;--acc:#FCD93F;--hd:'Rubik','Segoe UI',Arial,sans-serif;--bd:'Montserrat','Segoe UI',Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 20px);scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.55 var(--bd);background:var(--bg);color:var(--fg);transition:background-color .9s,color .9s;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40;transition:background-color .9s}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--hd);font-weight:800;line-height:.98;letter-spacing:-.025em}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+header{position:fixed;z-index:30;left:0;right:0;top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;align-items:center;padding:12px 20px;pointer-events:none}
+header>*{pointer-events:auto}
+.logo{display:flex;gap:9px;align-items:center;color:var(--fg);text-decoration:none;font:700 15px/1 var(--hd);letter-spacing:.02em;transition:color .9s}
+.logo svg{fill:var(--acc);transition:fill .9s}
+.logo small{display:block;font:500 9px var(--bd);letter-spacing:.35em;margin-top:3px}
+.btn{display:inline-block;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font:600 16px var(--bd);padding:15px 26px;cursor:pointer;text-decoration:none;transition:transform .2s,background-color .9s,color .9s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+header .btn{padding:9px 16px;font-size:14px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.scene{min-height:100svh;padding:90px 22px;display:grid;align-content:center;max-width:1080px;margin:0 auto}
+.pin{position:relative;height:var(--h)}
+.stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden;padding:60px 22px}
+.stick>*{grid-area:1/1}
+.stick>.in{transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1);opacity:0;transform:translateY(46px);width:100%;max-width:960px}
+.stick>.in.on{opacity:1;transform:none}
+.stick>.in.on~.in{transform:translateY(46px)}
+/* hero */
+.hero{min-height:100svh;display:grid;align-content:center;padding:100px 22px 60px;max-width:1080px;margin:0 auto}
+.spot{position:relative;font-size:clamp(66px,20vw,200px);line-height:.88;margin-bottom:28px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.spot .base{color:var(--mint);opacity:.2}
+.spot .lit{position:absolute;inset:0;color:var(--yellow);-webkit-mask-image:radial-gradient(circle clamp(110px,26vw,230px) at var(--x,50%) var(--y,50%),#000 20%,transparent 100%);mask-image:radial-gradient(circle clamp(110px,26vw,230px) at var(--x,50%) var(--y,50%),#000 20%,transparent 100%)}
+.hero p{max-width:30em;font-size:19px;color:#dff3ee;margin-bottom:28px}
+.hint{margin-top:30px;font-size:14px;opacity:.75;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+/* manifesto */
+.ml{font:800 clamp(30px,6.4vw,70px)/1.06 var(--hd);letter-spacing:-.02em;max-width:15em}
+.ml b{display:block;font-size:1.7em;line-height:.95}
+/* doubts */
+.q{font-size:clamp(34px,8.4vw,86px)}
+.q span{background:linear-gradient(var(--acc),var(--acc)) no-repeat 0 56%/0 .09em;transition:background-size .7s}
+.in.ans .q span{background-size:100% .09em}
+.a{font:500 clamp(18px,3vw,26px)/1.4 var(--bd);color:var(--acc);margin-top:22px;max-width:24em;opacity:0;transform:translateY(14px);transition:all .7s .25s}
+.in.ans .a{opacity:1;transform:none}
+.fin .btn{margin-top:26px}
+
+/* Doors / Swipeable Cards Section */
+.dirs-section{padding:84px 0 64px;position:relative;overflow:hidden}
+.dh{max-width:1080px;margin:0 auto;padding:0 22px 24px}
+.dh h2{font-size:clamp(28px,5.6vw,54px)}
+.dh p{font-size:15px;margin-top:8px;opacity:.88;max-width:52em}
+
+.carousel-wrap{position:relative;width:100%;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;user-select:none;-webkit-user-select:none;padding:16px 0 24px}
+.carousel-wrap::-webkit-scrollbar{display:none}
+.carousel-wrap.dragging{cursor:grabbing;scroll-snap-type:none}
+
+#track{--dw:min(76vw,304px);display:flex;gap:24px;padding:0 calc(50vw - var(--dw)/2);width:max-content;align-items:stretch}
+
+.door{flex:none;width:var(--dw);height:min(58svh,440px);position:relative;cursor:pointer;scroll-snap-align:center;transition:transform .3s ease}
+.door:hover{transform:translateY(-4px)}
+
+.inner,.leaf{position:absolute;inset:0;border-radius:999px 999px 22px 22px;overflow:hidden}
+
+/* Inside / Opened Card */
+.inner{background:radial-gradient(circle at 50% 24%,#FFF4B2 0%,#FCD93F 64%,#F2C318 100%);color:var(--teal);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:28px 22px 26px;border:3px solid rgba(6,95,95,.16);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease,box-shadow .5s ease}
+.inner>*:not(.shadow-stage):not(.burst-layer){position:relative;z-index:4}
+.inner b{font:800 22px/1.08 var(--hd);color:#065F5F;text-shadow:none}
+.inner i{font:500 14px/1.4 var(--bd);font-style:normal;color:#065F5F}
+.inner a{font:600 14px var(--bd);color:#FCD93F;background:#065F5F;padding:10px 16px;border-radius:10px;text-decoration:none;align-self:flex-start;box-shadow:0 6px 16px rgba(6,95,95,.22);transition:transform .2s}
+.inner a:hover{transform:scale(1.04)}
+
+.door.open .inner{opacity:1;visibility:visible;pointer-events:auto;box-shadow:0 0 70px 8px rgba(252,217,63,.7)}
+
+/* Mysterious Shadow Stage & Spotlight inside opened card */
+.shadow-stage{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;border-radius:inherit}
+.shadow-stage::before{content:"";position:absolute;top:-15%;left:14%;right:14%;height:74%;background:conic-gradient(from 160deg at 50% 0%,transparent 0deg,rgba(255,255,255,.52) 20deg,transparent 42deg);opacity:0;transform:scaleY(.75);transform-origin:top center;transition:opacity .7s .1s,transform .9s .1s}
+.door.open .shadow-stage::before{opacity:.85;transform:scaleY(1)}
+
+.shadow-svg{position:absolute;top:6%;left:50%;width:84%;height:56%;transform:translate(-50%,16px) scale(.9);opacity:0;transition:opacity .6s .12s,transform .8s cubic-bezier(.2,.9,.25,1) .1s}
+.door.open .shadow-svg{opacity:.22;transform:translate(-50%,0) scale(1)}
+
+/* Connected Figure & Choreography Keyframes */
+.anim-sing{transform-origin:100px 100px;animation:singSway 2.6s ease-in-out infinite}
+.anim-note1{animation:noteFloat 2.4s ease-out infinite}
+.anim-note2{animation:noteFloat 2.4s ease-out 1.1s infinite}
+.anim-piano{transform-origin:100px 95px;animation:pianoGroove 1.9s ease-in-out infinite}
+.anim-guitar{transform-origin:100px 95px;animation:guitarStrum 1s ease-in-out infinite}
+.anim-wave{transform-origin:148px 82px;animation:soundPulse 1.8s ease-out infinite}
+.anim-drumL{transform-origin:84px 76px;animation:drumHit .55s ease-in-out infinite}
+.anim-drumR{transform-origin:116px 76px;animation:drumHit .55s ease-in-out .27s infinite}
+.anim-curtainL{transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s}
+.anim-curtainR{transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s}
+.door.open .anim-curtainL{transform:translateX(-22px)}
+.door.open .anim-curtainR{transform:translateX(22px)}
+.anim-actor{transform-origin:100px 110px;animation:actorBow 3.2s ease-in-out infinite}
+.anim-dance{transform-origin:100px 105px;animation:danceLeap 2.3s cubic-bezier(.4,0,.2,1) infinite}
+.anim-ribbon{transform-origin:144px 66px;animation:ribbonWave 2.3s ease-in-out infinite}
+.anim-paint{transform-origin:115px 88px;animation:brushStroke 2.2s ease-in-out infinite}
+.anim-speech{animation:bubblePop 2.4s ease-in-out infinite}
+.anim-heart{transform-origin:100px 64px;animation:heartBeat 1.8s ease-in-out infinite}
+
+@keyframes singSway{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(3deg) translateY(-3px)}}
+@keyframes noteFloat{0%{opacity:0;transform:translate(0,6px) scale(.65)}40%{opacity:1}100%{opacity:0;transform:translate(14px,-24px) scale(1.1) rotate(10deg)}}
+@keyframes pianoGroove{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg) translateY(-2px)}}
+@keyframes guitarStrum{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}
+@keyframes soundPulse{0%{opacity:.9;transform:scale(.75)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes drumHit{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}}
+@keyframes actorBow{0%,100%{transform:translateY(0)}45%{transform:translateY(-6px)}75%{transform:translateY(2px) rotate(3deg)}}
+@keyframes danceLeap{0%,100%{transform:translateY(2px) rotate(-2deg)}45%{transform:translateY(-11px) rotate(3deg)}}
+@keyframes ribbonWave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+@keyframes brushStroke{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg) translateX(4px)}}
+@keyframes bubblePop{0%,100%{transform:translateY(0) scale(.96)}50%{transform:translateY(-5px) scale(1.05)}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.1)}45%{transform:scale(.98)}65%{transform:scale(1.06)}}
+
+/* Confetti & Thematic Burst Layer */
+.burst-layer{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:inherit}
+.conf{position:absolute;left:50%;top:38%;opacity:0;pointer-events:none;animation:confBurst var(--dur,1.2s) cubic-bezier(.16,.88,.32,1) forwards}
+@keyframes confBurst{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(0deg)}
+  18%{opacity:1}
+  80%{opacity:.95}
+  100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(var(--sc,1)) rotate(var(--rot,220deg))}
+}
+
+/* Closed Door Cover: single clean label, no duplicate text or ghost shadow */
+.leaf{position:relative;z-index:3;width:100%;height:100%;background:linear-gradient(165deg,#087272 0%,#065F5F 65%,#044949 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center;gap:18px;box-shadow:inset 0 0 0 6px rgba(181,224,216,.28),0 12px 26px rgba(4,55,55,.22);transition:opacity .35s ease,transform .55s cubic-bezier(.68,-.15,.22,1.12)}
+.leaf::before{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);width:44px;height:4px;border-radius:99px;background:rgba(252,217,63,.35)}
+.leaf .icon-wrap{position:relative;width:88px;height:88px;border-radius:50%;background:rgba(252,217,63,.12);border:1.5px solid rgba(252,217,63,.32);display:grid;place-items:center;transition:transform .35s ease,background .35s ease}
+.door:hover .leaf .icon-wrap{transform:scale(1.06);background:rgba(252,217,63,.2)}
+.leaf svg{width:54px;height:54px;fill:none;stroke:var(--yellow);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.leaf b{font:700 20px/1.18 var(--hd);color:#fff;text-shadow:none;letter-spacing:-.01em;max-width:13ch}
+
+/* When open, hide closed leaf cleanly so nothing overlaps */
+.door.open .leaf{opacity:0;pointer-events:none;transform:scale(.96)}
+
+/* gate */
+.gw{display:grid;gap:34px;align-items:center;justify-items:center}
+@media(min-width:800px){.gw{grid-template-columns:1fr 1fr}}
+.gw h2{font-size:clamp(40px,8vw,84px)}
+.gate{position:relative;width:min(80vw,320px);height:min(58svh,420px);border-radius:999px 999px 0 0;overflow:hidden;background:var(--yellow);color:var(--teal);cursor:pointer;box-shadow:0 0 0 8px rgba(181,224,216,.25)}
+.gate .t{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:34px 24px;text-align:center;align-items:center}
+.gate .t b{font:800 28px/1 var(--hd)}.gate .t span{font-size:15px}
+.gate .btn{background:var(--teal);color:var(--yellow);font-size:14px;padding:11px 18px}
+.gl,.gr{position:absolute;top:0;bottom:0;width:50.5%;background:#0b7777;transition:transform 1s cubic-bezier(.7,0,.2,1);display:grid;place-items:center}
+.gl{left:0;border-right:2px solid rgba(255,255,255,.2)}.gr{right:0}
+.gl svg,.gr svg{width:44px;fill:var(--yellow)}
+.gate.open .gl{transform:translateX(-101%)}.gate.open .gr{transform:translateX(101%)}
+.gate:not(.open) .t{pointer-events:none}
+
+/* About & Two Locations Architecture */
+.about-wrap{display:grid;gap:48px;padding-top:90px}
+.about-intro{display:grid;gap:24px;max-width:780px}
+.about-intro h2{font-size:clamp(34px,6vw,60px)}
+.about-intro p{font-size:17px;line-height:1.6}
+.arch-head{text-align:center;margin-bottom:26px}
+.arch-badge{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(6,95,95,.12);font:700 12px var(--bd);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.arch-head h3{font-size:clamp(28px,5vw,44px)}
+.arch-head p{font-size:16px;opacity:.85;margin-top:6px}
+.loc-grid{display:grid;gap:24px}
+@media(min-width:820px){.loc-grid{grid-template-columns:1fr 1fr}}
+.loc-card{border-radius:26px;padding:30px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;box-shadow:0 16px 38px rgba(6,95,95,.14);transition:transform .3s}
+.loc-card:hover{transform:translateY(-4px)}
+.loc-card.kyiv{background:#065F5F;color:#fff;border:3px solid #065F5F}
+.loc-card.kalynivka{background:#E8F6F3;color:#065F5F;border:3px solid #065F5F}
+.loc-brand{font:700 12px var(--bd);letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.loc-title{font:800 clamp(32px,5vw,42px)/1 var(--hd);margin-top:4px}
+.loc-card.kyiv .loc-title{color:var(--yellow)}
+.loc-city{font:700 20px var(--hd);margin-top:6px;display:flex;align-items:center;gap:8px}
+.loc-desc{font-size:15px;opacity:.92;margin-top:12px;line-height:1.5}
+.loc-tags{font:600 13px var(--bd);margin-top:8px;opacity:.82}
+.loc-addr{margin-top:16px;padding-top:14px;border-top:1.5px solid currentColor;font-size:15px}
+.loc-addr strong{display:block;font-size:17px;margin-bottom:4px}
+.loc-dirs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.loc-dirs span{font:600 12px var(--bd);padding:5px 10px;border-radius:99px}
+.loc-card.kyiv .loc-dirs span{background:rgba(255,255,255,.14);color:#fff}
+.loc-card.kalynivka .loc-dirs span{background:rgba(6,95,95,.12);color:#065F5F}
+.loc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.loc-card.kyiv .btn-primary{background:var(--yellow);color:var(--teal)}
+.loc-card.kyiv .btn-ghost{background:rgba(255,255,255,.15);color:#fff}
+.loc-card.kalynivka .btn-primary{background:var(--teal);color:var(--yellow)}
+.loc-card.kalynivka .btn-ghost{background:rgba(6,95,95,.12);color:var(--teal)}
+.loc-actions .btn{padding:11px 18px;font-size:14px}
+
+.sp{position:fixed;width:22px;height:22px;margin:-11px 0 0 -11px;z-index:50;pointer-events:none;fill:var(--acc);animation:tw .9s ease-out forwards}
+@keyframes tw{to{opacity:0;transform:translateY(-26px) rotate(90deg) scale(.2)}}
+
+/* form */
+form{display:grid;gap:16px;max-width:600px;margin-top:26px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:500 16px var(--bd);padding:14px;border-radius:12px;border:2px solid transparent;background:#fff;color:var(--teal);width:100%}
+.loc-picker{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.loc-picker{grid-template-columns:1fr}}
+.loc-opt{position:relative;cursor:pointer}
+.loc-opt input{position:absolute;opacity:0;pointer-events:none}
+.loc-box{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);transition:all .25s}
+.loc-opt input:checked + .loc-box{background:var(--yellow);color:var(--teal);border-color:var(--yellow);box-shadow:0 8px 22px rgba(252,217,63,.3)}
+.loc-box b{font:800 16px var(--hd)}
+.loc-box small{font:500 12.5px var(--bd);opacity:.88}
+.dirs-note{font-size:13px;color:var(--mint);margin-bottom:8px;opacity:.9}
+.dirs{display:flex;flex-wrap:wrap;gap:8px}
+.dirs label{display:inline-flex;gap:7px;font-weight:500;font-size:14px;background:rgba(255,255,255,.12);padding:9px 14px;border-radius:99px;align-items:center;cursor:pointer;transition:background .2s,transform .15s}
+.dirs label:hover{background:rgba(255,255,255,.2)}
+.dirs input,.ck input{width:auto;accent-color:var(--yellow)}
+.ck{display:flex;gap:10px;font-weight:400;font-size:14px}
+.hp{position:absolute;left:-9999px}
+.err{color:var(--yellow);font-weight:600;font-size:14px;min-height:1em}
+.ok{display:none;margin-top:26px;padding:24px;border-radius:18px;background:rgba(255,255,255,.1);border:2px solid var(--yellow)}.ok h3{font-size:32px;color:var(--yellow)}
+footer{padding:36px 22px 50px;font-size:14px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;max-width:1080px;margin:0 auto}
+footer a{color:var(--yellow)}
+#splash{position:fixed;inset:0;z-index:100;background:var(--yellow);color:var(--teal);display:grid;place-items:center;transition:opacity .8s,visibility .8s;cursor:pointer}
+#splash.out{opacity:0;visibility:hidden}
+.sl{text-align:center}
+.sb{position:relative;display:flex;gap:10px;align-items:center;justify-content:center;height:130px}
+.sb i{width:14px;height:calc(var(--h)*1.3px);background:var(--teal);border-radius:9px;transform:scaleY(0);animation:grow .7s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--n)*.09s + .2s)}
+@keyframes grow{to{transform:scaleY(1)}}
+.sb svg{position:absolute;top:-8px;right:calc(50% - 108px);width:34px;fill:var(--teal);transform:scale(0) rotate(-90deg);animation:pop .6s 1s forwards}
+@keyframes pop{to{transform:scale(1) rotate(0)}}
+.sl b{display:block;font:800 clamp(30px,8vw,46px)/1 var(--hd);margin-top:22px;opacity:0;animation:fi .6s 1.2s forwards}
+.sl small{display:block;font:500 13px var(--bd);letter-spacing:.7em;margin-top:8px;padding-left:.7em;opacity:0;animation:fi .6s 1.5s forwards}
+.sl em{display:block;font:500 17px var(--bd);font-style:normal;margin-top:26px;opacity:0;animation:fi .6s 2s forwards}
+@keyframes fi{to{opacity:1}}
+.hr{display:flex;gap:8px;align-items:center}
+.ig{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--bg);transition:background-color .9s,color .9s,transform .2s}
+.ig:hover{transform:rotate(-8deg) scale(1.08)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+/* brands */
+body[data-brand=stu],body[data-brand=wow]{--hd:'Manrope','Segoe UI',Arial,sans-serif;--bd:'Manrope','Segoe UI',Arial,sans-serif}
+.lgw{display:grid}
+.lgw>a{grid-area:1/1;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+#lgwow{display:block;opacity:0;transform:translateY(-14px) scale(.9);pointer-events:none}
+body[data-brand=wow] #lgmain{opacity:0;transform:translateY(14px) scale(.9);pointer-events:none}
+body[data-brand=wow] #lgwow{opacity:1;transform:none;pointer-events:auto}
+#lgwow small{display:block;font:600 8px var(--bd);letter-spacing:.34em;margin-bottom:3px}
+#lgwow b{font:800 30px/.85 var(--hd);letter-spacing:-.04em}
+#lgwow i{font:800 12px var(--hd);font-style:normal;background:#FF2D8D;color:#fff;padding:2px 7px;margin-left:6px;vertical-align:4px}
+#wipe{position:fixed;inset:0;z-index:35;background:var(--wc,#FCD93F);transform:translateX(-101%);pointer-events:none}
+#wipe.go{animation:wipe .9s cubic-bezier(.7,0,.2,1)}
+@keyframes wipe{0%{transform:translateX(-101%)}45%,55%{transform:translateX(0)}100%{transform:translateX(101%)}}
+.chip{display:inline-block;border:1.5px solid currentColor;border-radius:99px;padding:9px 16px;font:600 14px var(--bd);text-decoration:none;color:inherit;transition:background .2s,color .2s}
+.chip:hover{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.stu-s h2{font-size:clamp(40px,9vw,92px)}
+.stu-s h2 span{color:var(--acc)}
+.stu-card{margin-top:28px;border-radius:26px;background:#FAF8F2;color:#286E68;padding:28px 24px;max-width:600px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.stu-card strong{display:block;font:700 20px var(--hd);margin:10px 0 4px}
+.stu-card .loc-dirs span{background:rgba(40,110,104,.12);color:#286E68}
+.stu-card .btn{background:#286E68;color:#F2CB69}
+.stu-card .btn.g{background:rgba(40,110,104,.12);color:#286E68}
+.wowx h2.wbig{font:800 clamp(86px,26vw,260px)/.82 var(--hd);letter-spacing:-.05em;margin:10px 0 14px}
+.wbig span,.wbig em{display:inline-block;opacity:0;transform:translateY(70%) rotate(7deg);transition:opacity .6s,transform .8s cubic-bezier(.2,.9,.25,1)}
+.wbig em{font-style:normal;background:var(--acc);color:#fff;padding:0 .12em;font-size:.34em;letter-spacing:0;vertical-align:.7em;margin-left:.1em;transition-delay:.25s}
+.wowx.on .wbig span,.wowx.on .wbig em{opacity:1;transform:none}
+.wsub{font-size:19px;max-width:30em}
+.wcon{display:flex;gap:14px;align-items:center;margin:26px 0;padding:16px 18px;border:2px dashed var(--acc);max-width:640px}
+.wcon::before{content:"";flex:none;width:46px;height:46px;background:repeating-linear-gradient(-45deg,var(--acc) 0 8px,#111 8px 16px);animation:stripe 1s linear infinite}
+@keyframes stripe{to{background-position:46px 0}}
+.wcon b{display:block;font:800 16px var(--hd);color:var(--acc)}
+.wcon span{font-size:14px;opacity:.88}
+.wg{display:grid;gap:12px}
+@media(min-width:760px){.wg{grid-template-columns:repeat(3,1fr)}}
+.wc{position:relative;overflow:hidden;border:1.5px solid rgba(255,255,255,.28);border-radius:6px;padding:26px 18px 20px;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.wowx.on .wc{opacity:1;transform:none}
+.wc:nth-child(2){transition-delay:.08s}.wc:nth-child(3){transition-delay:.16s}.wc:nth-child(4){transition-delay:.24s}.wc:nth-child(5){transition-delay:.32s}
+.wc b{font:800 19px/1.15 var(--hd);display:block;margin-bottom:6px}
+.wc span{font-size:14px;opacity:.88;display:block}
+.wc i{position:absolute;top:0;right:0;font:700 10px var(--bd);font-style:normal;letter-spacing:.1em;background:var(--acc);color:#111;padding:3px 9px}
+.wc::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%);transform:translateX(-100%);animation:shim 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes shim{60%,100%{transform:translateX(100%)}}
+.wd{max-width:480px;margin:28px auto 0;background:#fff;color:#111;padding:24px;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.12);transition:transform .4s}
+.wd:hover{transform:rotate(-1.5deg) translateY(-4px)}
+.wd small{font:600 11px var(--bd);letter-spacing:.3em;display:block}
+.wd h3{font:800 clamp(70px,20vw,120px)/.85 var(--hd);letter-spacing:-.05em;margin:12px 0}
+.wd h3 u{display:block;text-decoration:none;background:#FF2D8D;color:#fff;font-size:.62em;padding:0 .12em;width:max-content}
+.wd .rl{border-top:2px solid #111;margin-top:16px;padding-top:14px;font:700 clamp(18px,3.4vw,22px)/1.2 var(--hd)}
+.wd .rl span{display:block;font:500 13px var(--bd);margin-top:6px;opacity:.8}
+.wd .st{background:#FFDA43;padding:12px 14px;font:700 15px var(--bd);margin-top:14px}
+.wd .pal{display:flex;gap:6px;margin-top:14px}.wd .pal i{flex:1;height:30px;border:1px solid #ddd}
+body[data-brand=wow] input,body[data-brand=wow] select,body[data-brand=wow] textarea{color:#111}
+.wnote{margin-top:26px;font-size:16px;max-width:30em}
+body[data-view=hub] header,body[data-view=hub] footer{display:none}
+body[data-view=hub] [data-v]:not([data-v~=hub]),body[data-view=space] [data-v]:not([data-v~=space]),body[data-view=studio] [data-v]:not([data-v~=studio]),body[data-view=wow] [data-v]:not([data-v~=wow]){display:none}
+#hubv{position:relative;height:100svh;overflow:hidden;background:#111}
+.hbx{--fx:0;--fy:-100%;position:absolute;inset:0;display:block;text-decoration:none;transition:filter .3s}
+.hb1{background:#075F61;color:#fff;clip-path:polygon(0 0,100% 0,100% 31%,0 37%)}
+.hb2{--fx:100%;--fy:0;background:#F2CB69;color:#286E68;clip-path:polygon(0 37%,100% 31%,100% 65%,0 71%)}
+.hb3{--fy:100%;background:#111;color:#fff;clip-path:polygon(0 71%,100% 65%,100% 100%,0 100%)}
+body.go .hbx{animation:hin 1s cubic-bezier(.2,.8,.2,1) both}
+body.go .hb2{animation-delay:.12s}body.go .hb3{animation-delay:.24s}
+@keyframes hin{from{transform:translate(var(--fx),var(--fy))}}
+.hbx:hover{filter:brightness(1.08)}
+.hl{position:absolute;left:26px;right:26px;display:block}
+.hb1 .hl{top:6%}.hb2 .hl{top:39%}.hb3 .hl{top:74%}
+.hl svg{width:34px;height:28px;display:block;margin-bottom:6px}
+.hl small{display:block;font:700 11px var(--bd);letter-spacing:.3em}
+.hl b{display:block;font:800 clamp(40px,12vw,64px)/.95 var(--hd);letter-spacing:-.03em;margin:4px 0}
+.hl b i{font:800 .42em var(--hd);font-style:normal;background:#FF2D8D;color:#fff;padding:0 .2em;margin-left:.15em;vertical-align:.55em}
+.hl span{display:block;font-size:14px;opacity:.92}
+.hl em{display:inline-block;font:700 14px var(--bd);font-style:normal;margin-top:8px;transition:transform .3s}
+.hbx:hover .hl em{transform:translateX(8px)}
+.hb1 .hl em{color:#FFDA43}.hb3 .hl em{color:#FF2D8D}
+.hc{display:none}
+.loc-grid{max-width:600px;margin:0 auto}
+@media(min-width:820px){
+.loc-grid{grid-template-columns:1fr}
+.hb1{--fx:-100%;--fy:0;clip-path:polygon(0 0,50% 0,50% 50%,0 100%)}
+.hb2{clip-path:polygon(50% 0,100% 0,100% 100%,50% 50%)}
+.hb3{--fx:0;--fy:100%;clip-path:polygon(50% 50%,100% 100%,0 100%)}
+.hb1 .hl{left:7%;right:auto;width:34%;top:22%}
+.hb2 .hl{left:59%;right:auto;width:34%;top:22%}
+.hb3 .hl{left:50%;right:auto;transform:translateX(-50%);width:40%;top:73%;text-align:center}
+.hb3 .hl svg{margin-inline:auto}
+.hc{display:grid;position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#fff;place-items:center;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.hc svg{width:34px;fill:#111}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><div class="sl"><div class="sb"><i style="--h:30;--n:0"></i><i style="--h:48;--n:1"></i><i style="--h:70;--n:2"></i><i style="--h:100;--n:3"></i><i style="--h:70;--n:4"></i><i style="--h:48;--n:5"></i><i style="--h:30;--n:6"></i><svg viewBox="0 0 24 24"><use href="#s"/></svg></div><b>TIME MAGIC</b><small>SPACE · STUDIO</small><em>Час бути собою.</em></div></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="wipe" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="s" viewBox="0 0 24 24"><path d="M12 0C12 8 16 12 24 12C16 12 12 16 12 24C12 16 8 12 0 12C8 12 12 8 12 0Z"/></symbol></defs></svg>
+<header>
+<div class="lgw"><a class="logo" id="lgmain" href="#top" aria-label="TIME MAGIC"><svg width="38" height="32" viewBox="0 0 40 32" id="lg"></svg><span>TIME MAGIC<small id="lgs">КИЇВ · КАЛИНІВКА</small></span></a><a class="logo" id="lgwow" href="#hub" aria-label="ART STUDIO WOW CLUB"><small>ARTSTUDIO</small><b>WOW</b><i>CLUB</i></a></div>
+<span class="hr"><a class="ig" href="#hub" aria-label="На головну" title="На головну"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a><a class="ig" href="https://instagram.com/time.magic.kyiv" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg></a><a class="btn" href="#form">Передзапис</a></span>
+</header>
+<main>
+<section id="hubv" data-v="hub" data-bg="teal">
+<a class="hbx hb1" href="#space"><span class="hl"><svg class="bl" viewBox="0 0 40 32" data-f="#FFDA43"></svg><small>TIME MAGIC</small><b>SPACE</b><span>Київ · 9 напрямів</span><em>Увійти →</em></span></a>
+<a class="hbx hb2" href="#studio"><span class="hl"><svg class="bl" viewBox="0 0 40 32" data-f="#286E68"></svg><small>TIME MAGIC</small><b>STUDIO</b><span>Калинівка · камерні студії</span><em>Увійти →</em></span></a>
+<a class="hbx hb3" href="#wow"><span class="hl"><small>ARTSTUDIO</small><b>WOW<i>CLUB</i></b><span>Освіта · Спільнота · Можливості</span><em>Увійти →</em></span></a>
+<div class="hc" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#s"/></svg></div>
+</section>
+<section class="hero" id="top" data-bg="teal" data-bgs="stu" data-v="space studio">
+<h1 class="spot" id="spot"><span class="base">Час<br>бути<br>собою.</span><span class="lit" aria-hidden="true">Час<br>бути<br>собою.</span></h1>
+<p id="heroP">Багатофункціональний творчий простір для дітей, підлітків і дорослих у Києві. Усі 9 напрямів творчості під одним дахом.</p>
+<div class="row"><a class="btn" href="#form">Записатися на відкриття</a><a class="btn" id="hl" href="#locations" style="background:rgba(255,255,255,.14);color:#fff">Адреса та карта</a></div>
+<p class="hint">Веди пальцем по літерах. Далі гортай ↓</p>
+</section>
+
+<section class="pin" data-bg="yel" data-n="3" style="--h:320svh" data-v="space">
+<div class="stick">
+<p class="ml in"><b>Співати.</b>Навіть якщо ніколи раніше не співав.</p>
+<p class="ml in"><b>Танцювати.</b>Навіть якщо не знаєш жодного руху.</p>
+<p class="ml in"><b>Творити.</b>Навіть якщо ще сумніваєшся у собі.</p>
+</div></section>
+
+<section class="pin" data-bg="teal" data-n="4" style="--h:480svh" id="dq" data-v="space">
+<div class="stick">
+<div class="in"><h2 class="q"><span>А якщо в мене немає таланту?</span></h2><p class="a">Талант не потрібен на старті. Він з’являється з практикою.</p></div>
+<div class="in"><h2 class="q"><span>А якщо мені вже пізно?</span></h2><p class="a">Починати можна в будь-якому віці. У нас вчаться діти, підлітки й дорослі.</p></div>
+<div class="in"><h2 class="q"><span>А якщо в мене не вийде?</span></h2><p class="a">Спершу не виходить майже в усіх. Тут можна помилятися без осуду.</p></div>
+<div class="in fin"><h2 class="q" style="color:var(--yellow)">А якщо саме це стане твоєю улюбленою справою?</h2><a class="btn" href="#dirs">Покажи, що тут є</a></div>
+</div></section>
+
+<section class="dirs-section" data-bg="mint" data-bgs="stuL" id="dirs" data-v="space studio">
+<div class="dh"><h2>9 напрямів. Магія за кожними дверима.</h2><p>Гортай ліворуч-праворуч або торкнись дверей, щоб відчинити й побачити сцену всередині. Індивідуальні й групові заняття від 3 років.</p></div>
+<div class="carousel-wrap" id="carousel">
+<div id="track"></div>
+</div>
+</section>
+
+<section class="scene" data-bg="teal" data-v="space">
+<div class="gw">
+<div><h2>Будь серед <span style="color:var(--yellow)">перших.</span></h2><p style="margin-top:18px;font-size:19px;max-width:20em">Ми готуємо відкриття. Відчини двері й подивись, що на тебе чекає.</p></div>
+<div><div class="gate" id="gate" tabindex="0" role="button" aria-label="Відчинити двері">
+<div class="t"><b>Магія відкриття</b><span>Кожному гостю відкриття — гарантована знижка на перше заняття або абонемент.</span><a class="btn" href="#form" onclick="event.stopPropagation()">Отримати запрошення</a></div>
+<div class="gl"><svg viewBox="0 0 24 24"><use href="#s"/></svg></div><div class="gr"></div>
+</div><p class="hint" id="gh" style="text-align:center">Торкнись дверей</p></div>
+</div></section>
+
+<section class="scene about-wrap" id="locations" data-bg="yel" data-v="space">
+<div class="about-intro">
+<h2>Ми створюємо місце, де можна бути собою.</h2>
+<p>TIME MAGIC працює з 2 березня 2025 року. Ми допомагаємо дітям, підліткам і дорослим розкривати себе через творчість, незалежно від віку та попереднього досвіду. Засновниця — Олександра Яремчук.</p>
+</div>
+
+<div>
+<div class="arch-head">
+<span class="arch-badge">TIME MAGIC SPACE</span>
+<h3>Творчий простір у Києві</h3>
+<p>Усі 9 напрямів творчості під одним дахом</p>
+</div>
+
+<div class="loc-grid">
+<!-- KYIV CARD -->
+<article class="loc-card kyiv">
+<div>
+<div class="loc-brand">TIME MAGIC</div>
+<h4 class="loc-title">SPACE</h4>
+<div class="loc-city">📍 м. Київ</div>
+<p class="loc-desc">Багатофункціональний творчий простір для дітей, підлітків і дорослих. Усі 9 напрямів творчості під одним дахом.</p>
+<div class="loc-tags">Масштаб · Свобода · Можливості</div>
+<div class="loc-addr">
+<strong>вул. Зоологічна, 4А</strong>
+Шевченківський район · Метро: Політехнічний інститут, Лук’янівська
+</div>
+<div class="loc-dirs">
+<span>Вокал</span><span>Фортепіано</span><span>Гітара</span><span>Барабани</span><span>Акторська майстерність</span><span>Хореографія</span><span>Малювання</span><span>Логопедія</span><span>Музикотерапія</span>
+</div>
+</div>
+<div class="loc-actions">
+<a class="btn btn-primary" href="#form" data-pick-loc="Київ (вул. Зоологічна, 4А)">Записатися в Київ</a>
+<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Київ+вул.+Зоологічна+4А">Карта</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="scene stu-s" id="studio-s" data-bg="stu" data-v="studio">
+<h2>TIME MAGIC <span>STUDIO</span></h2>
+<p style="margin-top:18px;font-size:19px;max-width:30em">Камерні творчі студії з особливою атмосферою: тепло, увага до кожного й індивідуальний підхід. Зокрема в Калинівці.</p>
+<p class="loc-tags" style="margin-top:14px">Камерність · Тепло · Індивідуальність · Естетика</p>
+<div class="stu-card">
+<div class="loc-city">📍 м. Калинівка</div>
+<strong>вул. Незалежності, 52</strong>
+<p class="loc-desc">Камерна творча студія з особливою атмосферою уваги до кожного учня та індивідуальним підходом. Доступні 5 ключових напрямів студії.</p>
+<div class="loc-dirs"><span>Вокал</span><span>Фортепіано</span><span>Акторська майстерність</span><span>Музикотерапія</span><span>Гітара</span></div>
+<div class="loc-actions" style="margin-top:16px"><a class="btn btn-primary" href="#form" data-pick-loc="Калинівка (вул. Незалежності, 52)">Записатися в Калинівку</a><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Калинівка+вул.+Незалежності+52">Карта</a></div>
+</div>
+</section>
+
+<section class="scene wowx rvx" id="wow-s" data-bg="wow" data-v="wow">
+<p style="font:700 12px var(--bd);letter-spacing:.2em;color:var(--acc)">ART STUDIO · ОСВІТА · СПІЛЬНОТА · МОЖЛИВОСТІ</p>
+<h2 class="wbig"><span>WOW</span><em>CLUB</em></h2>
+<p class="wsub">Окрема освітньо-подієва платформа для творчих людей, викладачів, керівників студій та представників мистецьких професій.</p>
+<div class="wcon"><div><b>Розділ у розробці</b><span>Платформа ще будується. Ось що тут з’явиться.</span></div></div>
+<div class="wg">
+<div class="wc"><i>СКОРО</i><b>Навчальні програми</b><span>Професійне навчання для творчих людей і викладачів.</span></div>
+<div class="wc"><i>СКОРО</i><b>Спікери</b><span>Інформація про експертів та запрошених гостей.</span></div>
+<div class="wc"><i>СКОРО</i><b>Календар подій</b><span>Майстер-класи, тематичні ART STUDIO WOW DAY, зустрічі та інтенсиви.</span></div>
+<div class="wc"><i>СКОРО</i><b>Реєстрація учасників</b><span>Запис на події та програми.</span></div>
+<div class="wc"><i>ПІЗНІШЕ</i><b>Онлайн-оплата</b><span>Оплата участі в перспективі.</span></div>
+</div>
+</section>
+
+<section class="scene wowx rvx" id="wowday" data-bg="wowL" data-v="wow">
+<h2 style="font-size:clamp(30px,6vw,56px)">Нова концепція WOW DAY</h2>
+<div class="wd">
+<small>ARTSTUDIO</small>
+<h3>WOW<u>DAY</u></h3>
+<div class="rl">Творчі люди. Нетипові рішення.<span>Освіта · Спільнота · Можливості</span></div>
+<div class="st">Твій наступний професійний рівень.</div>
+<div class="pal"><i style="background:#fff"></i><i style="background:#111111"></i><i style="background:#FF2D8D"></i><i style="background:#FFDA43"></i></div>
+</div>
+<p class="wnote">Навчальні заходи плануємо проводити на базі TIME MAGIC SPACE у Києві.</p>
+<form id="wf" novalidate style="margin-top:14px">
+<p style="font-weight:700">Хочеш дізнатися про старт першим?</p>
+<label>Ім’я<input name="wname" autocomplete="name"></label>
+<label>Телефон<input name="wphone" type="tel" autocomplete="tel" placeholder="+380"></label>
+<input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="err" id="werr" role="alert" style="color:#FF2D8D"></div>
+<button class="btn" type="submit">Повідомте мене про старт</button>
+</form>
+<div class="ok" id="wok" style="border-color:#FF2D8D"><h3 style="color:#FF2D8D">Дякуємо! Ми повідомимо про старт ✦</h3></div>
+</section>
+
+<section class="scene" id="form" data-bg="teal" data-bgs="stu" data-v="space studio">
+<h2 style="font-size:clamp(38px,8vw,76px)">Передзапис на <span style="color:var(--yellow)">відкриття</span></h2>
+<p style="margin-top:14px;max-width:30em">Обери локацію, потрібні напрями та залиш контакти — ми зв’яжемося з тобою найближчим часом.</p>
+<form id="f" novalidate>
+<div>
+<div style="font-weight:600;font-size:15px;margin-bottom:8px">Оберіть локацію</div>
+<div class="loc-picker">
+<label class="loc-opt">
+<input type="radio" name="location" value="Київ (вул. Зоологічна, 4А)" checked>
+<span class="loc-box"><b>Київ · SPACE</b><small>вул. Зоологічна, 4А (9 напрямів)</small></span>
+</label>
+<label class="loc-opt">
+<input type="radio" name="location" value="Калинівка (вул. Незалежності, 52)">
+<span class="loc-box"><b>Калинівка · STUDIO</b><small>вул. Незалежності, 52 (5 напрямів)</small></span>
+</label>
+</div>
+</div>
+
+<label>Ім’я<input name="name" autocomplete="name" placeholder="Ваше ім’я"></label>
+<label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+380"></label>
+<label>Хто буде займатися<select name="who"><option>Я</option><option>Моя дитина</option><option>Підліток</option></select></label>
+<label>Вік<input name="age" inputmode="numeric" placeholder="Наприклад, 7"></label>
+<div>
+<div style="font-weight:600;font-size:15px;margin-bottom:4px">Напрями</div>
+<div class="dirs-note" id="dirs-note">Доступні напрями у м. Київ:</div>
+<div class="dirs" id="dsel"></div>
+</div>
+<label>Коментар<textarea name="msg" rows="3" placeholder="Побажання щодо часу або формату занять"></textarea></label>
+<input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="ck"><input type="checkbox" name="ok">Погоджуюся на обробку моїх даних для зв’язку</label>
+<div class="err" id="err" role="alert"></div>
+<button class="btn" type="submit">Записатися на відкриття</button>
+</form>
+<div class="ok" id="ok"><h3>Дякуємо! Ми скоро з вами зв’яжемося ✦</h3><p style="margin-top:10px" id="ok-details">Ваша заявка прийнята. Ми напишемо вам найближчим часом.</p></div>
+</section>
+</main>
+<footer><span><b>TIME MAGIC</b> · SPACE · STUDIO · ART STUDIO WOW CLUB · Час бути собою.</span><a href="https://instagram.com/time.magic.kyiv" target="_blank" rel="noopener">@time.magic.kyiv</a></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
+var B=document.body,bar='252,217,63',px=-1,py=-1,lastMove=-9e3,vel=0,ly=scrollY;
+var C={teal:['#065F5F','#fff','#FCD93F','252,217,63'],yel:['#FCD93F','#065F5F','#065F5F','6,95,95'],mint:['#B5E0D8','#065F5F','#065F5F','6,95,95'],stu:['#286E68','#FAF8F2','#F2CB69','242,203,105'],wow:['#111111','#FFFFFF','#FF2D8D','255,45,141'],wowL:['#F6F5F3','#111111','#FF2D8D','255,45,141'],stuL:['#D4E9E3','#286E68','#286E68','40,110,104']};
+function tone(k){var c=C[k];B.style.setProperty('--bg',c[0]);B.style.setProperty('--fg',c[1]);B.style.setProperty('--acc',c[2]);bar=c[3];
+var br=k.indexOf('wow')===0?'wow':k.indexOf('stu')===0?'stu':'sp';
+if(B.dataset.brand!==br){var first=!B.dataset.brand;B.dataset.brand=br;}}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)tone(e.target.dataset.bg)})},{rootMargin:'-50% 0px -50% 0px'});
+$$('[data-bg]').forEach(function(s){io.observe(s)});
+var L=[10,16,24,32,24,16,10];
+$('#lg').innerHTML=L.map(function(h,i){return'<rect x="'+i*5+'" y="'+(32-h)/2+'" width="3" height="'+h+'" rx="1.5"/>'}).join('')+'<path d="M36 0c0 3 1 4 4 4-3 0-4 1-4 4 0-3-1-4-4-4 3 0 4-1 4-4z"/>';
+
+/* Clean, Well-Proportioned Front Door Icons */
+var I={
+  mic:'<rect x="9" y="3" width="6" height="10" rx="3"/><path d="M6 10a6 6 0 0 0 12 0M12 16v5M9 21h6"/>',
+  pia:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7.5 6v7M12 6v7M16.5 6v7"/>',
+  gui:'<path d="M15 9l5-5M17.5 3.5l3 3"/><circle cx="9.5" cy="14.5" r="4.5"/><circle cx="9.5" cy="14.5" r="1.3"/>',
+  dr:'<ellipse cx="12" cy="13" rx="8" ry="3.6"/><path d="M4 13v4.5c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5V13M5.5 4l5 6.5M18.5 4l-5 6.5"/>',
+  act:'<path d="M4 5h16v6.5a8 8 0 0 1-16 0V5z"/><circle cx="9" cy="9.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="9.5" r=".8" fill="currentColor" stroke="none"/><path d="M9 13.5c2 1.8 4 1.8 6 0"/>',
+  dan:'<circle cx="12" cy="4.5" r="2"/><path d="M12 7v6l-4 7M12 13l4.5 7M6.5 10.5L12 8.5l5.5 2"/>',
+  pa:'<path d="M4 19.5c3.5 0 4.5-1.8 4.5-3.5 0-2.8 2.8-3 5-5.5L19 5l2 2-5.5 5.5c-2.5 2.2-2.7 5-5.5 5-1.7 0-3.5 1-6 2z"/>',
+  sp:'<path d="M4 5h16v10.5H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  mt:'<path d="M12 20s-7.5-4.8-7.5-10.5a4.3 4.3 0 0 1 7.5-2.6 4.3 4.3 0 0 1 7.5 2.6C19.5 15.2 12 20 12 20z"/><path d="M8 11.5h2l1.2-2.6 1.8 5.2 1.4-2.6H16"/>'
+};
+
+/* Connected Shadow Silhouettes (Head cleanly attached to neck/body) */
+var SH={
+  mic:'<svg class="shadow-svg" viewBox="0 0 200 140" fill="#065F5F"><g class="anim-sing"><circle cx="96" cy="36" r="14"/><path d="M89 48h14v9H89z"/><path d="M72 132c2-32 8-56 24-56s22 24 24 56z"/><path d="M78 82l-16 18M114 80l20-12" stroke="#065F5F" stroke-width="9" stroke-linecap="round"/><rect x="134" y="50" width="8" height="18" rx="4" transform="rotate(20 138 59)"/><line x1="132" y1="74" x2="126" y2="132" stroke="#065F5F" stroke-width="4.5" stroke-linecap="round"/></g><path class="anim-note1" d="M154 34v-14l9-2.5v14"/><circle class="anim-note1" cx="151.5" cy="34" r="3.5"/><path class="anim-note2" d="M52 40v-12l8-2v12"/><circle class="anim-note2" cx="49.5" cy="40" r="3"/></svg>',
+  pia:'<svg class="shadow-svg" viewBox="0 0 200 140" fill="#065F5F"><rect x="34" y="76" width="132" height="9" rx="3"/><path d="M40 85h10v47H40zM150 85h10v47h-10z"/><g class="anim-piano"><circle cx="100" cy="36" r="13"/><path d="M94 47h12v7H94z"/><path d="M80 76c3-16 9-22 20-22s17 6 20 22z"/><path d="M84 58l-14 16M116 58l14 16" stroke="#065F5F" stroke-width="8" stroke-linecap="round"/></g><path class="anim-note1" d="M142 36v-13l9-2v13"/><circle class="anim-note1" cx="139.5" cy="36" r="3.2"/></svg>',
+  gui:'<svg class="shadow-svg" viewBox="0 0 200 140" fill="#065F5F"><circle cx="88" cy="34" r="13"/><path d="M82 45h12v7H82z"/><path d="M68 132c3-30 8-52 20-52s17 22 20 52z"/><ellipse cx="96" cy="86" rx="19" ry="13" transform="rotate(-16 96 86)"/><circle cx="79" cy="91" r="10"/><rect x="111" y="70" width="38" height="5" rx="2.5" transform="rotate(-22 111 70)"/><path class="anim-guitar" d="M96 66l14 14" stroke="#065F5F" stroke-width="8" stroke-linecap="round"/><path class="anim-wave" d="M148 48c7 7 7 18 0 25M157 41c11 11 11 28 0 39" fill="none" stroke="#065F5F" stroke-width="3.5" stroke-linecap="round"/></svg>',
+  dr:'<svg class="shadow-svg" viewBox="0 0 200 140" fill="#065F5F"><circle cx="100" cy="34" r="13"/><path d="M94 45h12v7H94z"/><path d="M82 84c3-18 8-28 18-28s15 10 18 28z"/><rect x="64" y="84" width="72" height="28" rx="7"/><line x1="48" y1="74" x2="48" y2="132" stroke="#065F5F" stroke-width="3.5"/><ellipse cx="48" cy="72" rx="15" ry="4.5" transform="rotate(-12 48 72)"/><line x1="152" y1="74" x2="152" y2="132" stroke="#065F5F" stroke-width="3.5"/><ellipse cx="152" cy="72" rx="15" ry="4.5" transform="rotate(12 152 72)"/><line class="anim-drumL" x1="86" y1="60" x2="66" y2="82" stroke="#065F5F" stroke-width="5.5" stroke-linecap="round"/><line class="anim-drumR" x1="114" y1="60" x2="134" y2="82" stroke="#065F5F" stroke-width="5.5" stroke-linecap="round"/></svg>',
+  act:'<svg class="shadow-svg" viewBox="0 0 200 140" fill="#065F5F"><path class="anim-curtainL" d="M8 6h36c-5 40-8 78-2 126H8z"/><path class="anim-curtainR" d="M192 6h-36c5 40 8 78 2 126h34z"/><g class="anim-actor"><circle cx="100" cy="40" r="13"/><path d="M94 51h12v7H94z"/><path d="M80 132c3-30 8-52 20-52s17 22 20 52z"/><path d="M84 74L64 56M116 74l20-18" stroke="#065F5F" stroke-width="8" stroke-linecap="round"/></g></svg>',
+  dan:'<svg class="shadow-svg" viewBox="0 0 200 140" fill="#065F5F"><g class="anim-dance"><circle cx="102" cy="30" r="12.5"/><path d="M96 41h11v7H96z"/><path d="M90 48h24l-4 36H94z"/><path d="M90 54l-26 14M114 54l26 10" stroke="#065F5F" stroke-width="8" stroke-linecap="round"/><path d="M95 84l-22 44M109 84l22 26 16-12" fill="none" stroke="#065F5F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path class="anim-ribbon" d="M142 64c14-10 22 8 10 20s-12 22 6 30" fill="none" stroke="#065F5F" stroke-width="3.5" stroke-linecap="round"/></g></svg>',
+  pa:'<svg class="shadow-svg" viewBox="0 0 200 140" fill="#065F5F"><rect x="118" y="32" width="40" height="48" rx="4" transform="rotate(5 138 56)"/><line x1="128" y1="80" x2="118" y2="132" stroke="#065F5F" stroke-width="4"/><line x1="146" y1="80" x2="156" y2="132" stroke="#065F5F" stroke-width="4"/><circle cx="78" cy="36" r="13"/><path d="M72 47h12v7H72z"/><path d="M60 132c2-30 7-52 18-52s16 22 18 52z"/><path class="anim-paint" d="M88 72l28-14" stroke="#065F5F" stroke-width="8" stroke-linecap="round"/></svg>',
+  sp:'<svg class="shadow-svg" viewBox="0 0 200 140" fill="#065F5F"><circle cx="72" cy="44" r="12.5"/><path d="M66 55h12v6H66z"/><path d="M54 132c2-28 7-48 18-48s16 20 18 48z"/><circle cx="132" cy="54" r="11"/><path d="M127 64h10v5h-10z"/><path d="M116 132c2-24 6-40 16-40s14 16 16 40z"/><g class="anim-speech"><path d="M88 12h32a9 9 0 0 1 9 9v10a9 9 0 0 1-9 9h-14l-8 7v-7h-8a9 9 0 0 1-9-9V21a9 9 0 0 1 9-9z"/></g></svg>',
+  mt:'<svg class="shadow-svg" viewBox="0 0 200 140" fill="#065F5F"><circle cx="100" cy="40" r="13"/><path d="M94 51h12v7H94z"/><path d="M78 132c3-30 9-50 22-50s19 20 22 50z"/><path d="M82 82c8 10 28 10 36 0" fill="none" stroke="#065F5F" stroke-width="8" stroke-linecap="round"/><path class="anim-heart" d="M100 24c-6-9-20-6-20 4.5 0 10.5 20 21 20 21s20-10.5 20-21c0-10.5-14-13.5-20-4.5z" opacity=".5"/></svg>'
+};
+
+/* Thematic Confetti Shapes per Category */
+var CONF_SHAPES={
+  mic:['♪','♫','✦','★'],
+  pia:['♩','♬','✦','◆'],
+  gui:['♫','⚡','✦','★'],
+  dr:['★','●','✦','▲'],
+  act:['🎭','✦','★','❖'],
+  dan:['✦','★','〰','❋'],
+  pa:['●','◆','✦','★'],
+  sp:['💬','✦','★','●'],
+  mt:['♥','✦','♪','★']
+};
+var CONF_COLORS=['#065F5F','#0D8A7A','#FFFFFF','#FF6B4A','#129482'];
+
+function triggerConfetti(card, key){
+  var layer=card.querySelector('.burst-layer');
+  if(!layer)return;
+  layer.innerHTML='';
+  var shapes=CONF_SHAPES[key]||['✦','★','●'];
+  for(var i=0;i<18;i++){
+    var el=document.createElement('span');
+    el.className='conf';
+    el.textContent=shapes[i%shapes.length];
+    var angle=(Math.PI*2*i)/18 + (Math.random()-.5)*.4;
+    var dist=55 + Math.random()*85;
+    var tx=Math.cos(angle)*dist;
+    var ty=Math.sin(angle)*dist - 14;
+    el.style.setProperty('--tx',tx.toFixed(1)+'px');
+    el.style.setProperty('--ty',ty.toFixed(1)+'px');
+    el.style.setProperty('--rot',(Math.random()*480 - 240).toFixed(0)+'deg');
+    el.style.setProperty('--sc',(0.75 + Math.random()*0.7).toFixed(2));
+    el.style.setProperty('--dur',(1.0 + Math.random()*0.45).toFixed(2)+'s');
+    el.style.color=CONF_COLORS[i%CONF_COLORS.length];
+    el.style.fontSize=(13 + Math.random()*9).toFixed(0)+'px';
+    el.style.animationDelay=(Math.random()*0.1).toFixed(2)+'s';
+    layer.appendChild(el);
+  }
+}
+
+/* Locations & Available Directions */
+var LOC_DIRS={
+  'Київ (вул. Зоологічна, 4А)':[
+    'Вокал','Фортепіано','Гітара','Барабани','Акторська майстерність','Хореографія','Малювання','Логопедія та логоритміка','Музикотерапія'
+  ],
+  'Калинівка (вул. Незалежності, 52)':[
+    'Вокал','Фортепіано','Акторська майстерність','Музикотерапія','Гітара'
+  ]
+};
+
+var D=[
+  ['Вокал','mic','Голос, дихання, впевненість. Починай навіть без слуху.'],
+  ['Фортепіано','pia','Від перших нот до улюблених мелодій.'],
+  ['Гітара','gui','Акорди, ритм і пісні для душі.'],
+  ['Барабани','dr','Ритм, який можна відчути всім тілом.'],
+  ['Акторська майстерність','act','Сцена, голос і вільне тіло.'],
+  ['Хореографія','dan','Рух без страху помилитися.'],
+  ['Малювання','pa','Фарби, форми й власний стиль.'],
+  ['Логопедія та логоритміка','sp','Чітка мова через ритм і гру.'],
+  ['Музикотерапія','mt','Звук, що заспокоює й підтримує.']
+];
+
+var T=$('#track'),S=$('#dsel'),carousel=$('#carousel');
+
+function renderFormDirs(locValue, preselectDir){
+  var allowed=LOC_DIRS[locValue]||LOC_DIRS['Київ (вул. Зоологічна, 4А)'];
+  var prevChecked=[].slice.call(S.querySelectorAll('input:checked')).map(function(i){return i.value});
+  if(preselectDir && prevChecked.indexOf(preselectDir)===-1)prevChecked.push(preselectDir);
+  $('#dirs-note').textContent=locValue.indexOf('Калинівка')!==-1
+    ? 'Доступні напрями у м. Калинівка (5 напрямів):'
+    : 'Доступні напрями у м. Київ (усі 9 напрямів):';
+  S.innerHTML=allowed.map(function(name){
+    var chk=prevChecked.indexOf(name)!==-1?' checked':'';
+    return '<label><input type="checkbox" name="dir" value="'+name+'"'+chk+'>'+name+'</label>';
+  }).join('');
+}
+
+/* Accordion behavior: opening one door closes all other doors */
+function toggleExclusiveDoor(targetDoor){
+  var shouldOpen=!targetDoor.classList.contains('open');
+  $$('.door').forEach(function(d){
+    if(d!==targetDoor)d.classList.remove('open');
+  });
+  if(shouldOpen){
+    targetDoor.classList.add('open');
+    triggerConfetti(targetDoor, targetDoor.dataset.key);
+  }else{
+    targetDoor.classList.remove('open');
+  }
+}
+
+var isDragging=false,hasDragged=false,dragStartX=0,dragStartScroll=0;
+
+D.forEach(function(d){
+  var e=document.createElement('div');
+  e.className='door';
+  e.tabIndex=0;
+  e.setAttribute('role','button');
+  e.setAttribute('aria-label',d[0]);
+  e.dataset.key=d[1];
+  e.innerHTML=
+    '<div class="inner">'+
+      '<div class="shadow-stage">'+(SH[d[1]]||'')+'</div>'+
+      '<div class="burst-layer"></div>'+
+      '<b>'+d[0]+'</b>'+
+      '<i>'+d[2]+'</i>'+
+      '<a href="#form" data-d="'+d[0]+'">Хочу сюди</a>'+
+    '</div>'+
+    '<div class="leaf">'+
+      '<div class="icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true">'+I[d[1]]+'</svg></div>'+
+      '<b>'+d[0]+'</b>'+
+    '</div>';
+  e.addEventListener('click',function(){
+    if(hasDragged)return;
+    toggleExclusiveDoor(e);
+  });
+  e.addEventListener('keydown',function(k){
+    if(k.key==='Enter'||k.key===' '){
+      k.preventDefault();
+      toggleExclusiveDoor(e);
+    }
+  });
+  T.appendChild(e);
+});
+
+/* Pointer drag-to-scroll on desktop & touch */
+carousel.addEventListener('pointerdown',function(ev){
+  if(ev.pointerType==='mouse' && ev.button!==0)return;
+  isDragging=true;
+  hasDragged=false;
+  dragStartX=ev.clientX;
+  dragStartScroll=carousel.scrollLeft;
+  carousel.classList.add('dragging');
+});
+addEventListener('pointermove',function(ev){
+  if(!isDragging)return;
+  var dx=ev.clientX-dragStartX;
+  if(Math.abs(dx)>6)hasDragged=true;
+  carousel.scrollLeft=dragStartScroll-dx;
+},{passive:true});
+addEventListener('pointerup',function(){
+  if(!isDragging)return;
+  isDragging=false;
+  carousel.classList.remove('dragging');
+  setTimeout(function(){hasDragged=false},50);
+});
+
+renderFormDirs('Київ (вул. Зоологічна, 4А)');
+
+$$('input[name="location"]').forEach(function(radio){
+  radio.addEventListener('change',function(){
+    if(radio.checked)renderFormDirs(radio.value);
+  });
+});
+
+$$('[data-pick-loc]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var targetLoc=btn.dataset.pickLoc;
+    var r=$('input[name="location"][value="'+targetLoc+'"]');
+    if(r){r.checked=true;renderFormDirs(targetLoc)}
+  });
+});
+
+$$('.inner a').forEach(function(a){
+  a.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    var dirName=a.dataset.d;
+    var curLoc=$('input[name="location"]:checked').value;
+    var allowed=LOC_DIRS[curLoc]||[];
+    if(allowed.indexOf(dirName)===-1){
+      var kyivRadio=$('input[name="location"][value="Київ (вул. Зоологічна, 4А)"]');
+      if(kyivRadio){kyivRadio.checked=true;curLoc=kyivRadio.value}
+    }
+    renderFormDirs(curLoc, dirName);
+  });
+});
+
+/* gate */
+var rio=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('on')})},{threshold:.1});
+$$('.rvx').forEach(function(n){rio.observe(n)});
+var WF=$('#wf');
+WF.addEventListener('submit',function(e){e.preventDefault();var er=$('#werr');if(WF.site.value)return;
+if(!WF.wname.value.trim()||WF.wphone.value.replace(/\D/g,'').length<10){er.textContent='Вкажіть ім’я та телефон: щонайменше 10 цифр.';return}
+er.textContent='';var b=WF.querySelector('button');b.disabled=true;b.textContent='Надсилаємо…';
+fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'WOW CLUB (список очікування)',name:WF.wname.value.trim(),phone:WF.wphone.value.trim(),who:'',age:'',dirs:[],msg:'ART STUDIO WOW CLUB: повідомити про старт',site:WF.site.value})}).then(function(r){if(!r.ok)throw 0;WF.style.display='none';$('#wok').style.display='block'}).catch(function(){b.disabled=false;b.textContent='Повідомте мене про старт';er.textContent='Не вдалося надіслати. Спробуйте ще раз або напишіть нам в Instagram.'})});
+var G=$('#gate');function tg(){G.classList.toggle('open');$('#gh').style.opacity=G.classList.contains('open')?0:1}
+G.addEventListener('click',tg);G.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();tg()}});
+var sp=$('#splash');function hs(){sp.classList.add('out');setTimeout(function(){sp.remove()},1000)}
+setTimeout(hs,3000);sp.addEventListener('click',hs);
+
+/* vertical sticky scenes driver */
+var pins=$$('.pin');
+function upd(){
+  var h=innerHeight;
+  pins.forEach(function(p){
+    var r=p.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(r.height-h))),n=+p.dataset.n;
+    if(n){
+      var k=Math.min(n-1,Math.floor(t*n)),sub=t*n-k,ins=p.querySelectorAll('.in');
+      for(var i=0;i<ins.length;i++){
+        ins[i].classList.toggle('on',i===k);
+        ins[i].classList.toggle('ans',i===k&&sub>.5&&i<3&&n===4);
+      }
+    }
+  });
+}
+addEventListener('scroll',function(){var y=scrollY;vel+=Math.abs(y-ly);ly=y;upd()},{passive:true});
+addEventListener('resize',upd);
+
+/* pointer: light + sparkles */
+var spot=$('#spot'),lt=0;
+function mv(e){px=e.clientX;py=e.clientY;lastMove=performance.now();
+var r=spot.getBoundingClientRect();spot.style.setProperty('--x',(px-r.left)+'px');spot.style.setProperty('--y',(py-r.top)+'px');
+var n=performance.now();if(n-lt>70){lt=n;var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','sp');s.setAttribute('viewBox','0 0 24 24');s.style.left=px+'px';s.style.top=py+'px';s.innerHTML='<use href="#s"/>';document.body.appendChild(s);setTimeout(function(){s.remove()},900)}}
+addEventListener('pointermove',mv,{passive:true});
+addEventListener('pointerleave',function(){px=-1});
+
+/* canvas bars */
+var cv=$('#bg'),x=cv.getContext('2d'),W,H;
+function rs(){var d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+rs();addEventListener('resize',rs);
+function draw(t){
+x.clearRect(0,0,W,H);var g=26,n=Math.ceil(W/g),mh=H*.4;vel*=.92;x.lineCap='round';x.lineWidth=9;
+for(var i=0;i<n;i++){
+var bx=i*g+g/2,a=(Math.sin(t/700+i*.45)+Math.sin(t/1100+i*.9))/4+.5;a=a*.4+.08+Math.min(vel/500,.5);
+if(px>0)a+=Math.max(0,1-Math.abs(bx-px)/150)*.5;
+x.strokeStyle='rgba('+bar+',.22)';x.beginPath();x.moveTo(bx,H);x.lineTo(bx,H-Math.min(1,a)*mh);x.stroke()}
+if(t-lastMove>2500){var r=spot.getBoundingClientRect();spot.style.setProperty('--x',(r.width*(.5+.4*Math.sin(t/1700)))+'px');spot.style.setProperty('--y',(r.height*(.5+.4*Math.sin(t/1300+1)))+'px')}
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw);upd();
+/* hub router */
+var NAMES=['hub','space','studio','wow'],WC={hub:'#075F61',space:'#FCD93F',studio:'#F2CB69',wow:'#FF2D8D'},curV=null,STU=['Вокал','Фортепіано','Гітара','Акторська майстерність','Музикотерапія'];
+$$('.bl').forEach(function(sv){sv.setAttribute('fill',sv.dataset.f);sv.innerHTML=[10,16,24,32,24,16,10].map(function(h,i){return'<rect x="'+i*5+'" y="'+(32-h)/2+'" width="3" height="'+h+'" rx="1.5"/>'}).join('')+'<path d="M36 0c0 3 1 4 4 4-3 0-4 1-4 4 0-3-1-4-4-4 3 0 4-1 4-4z"/>'});
+var HP={space:'Багатофункціональний творчий простір для дітей, підлітків і дорослих у Києві. Усі 9 напрямів творчості під одним дахом.',studio:'Камерні творчі студії з особливою атмосферою: тепло, увага до кожного й індивідуальний підхід. Калинівка.'};
+function show(v){
+curV=v;B.dataset.view=v;B.dataset.brand=v==='wow'?'wow':v==='studio'?'stu':'sp';
+$('#lgs').textContent=v==='studio'?'STUDIO · КАЛИНІВКА':'SPACE · КИЇВ';
+$$('[data-bgs]').forEach(function(n){if(!n.dataset.bg0)n.dataset.bg0=n.dataset.bg;n.dataset.bg=v==='studio'?n.dataset.bgs:n.dataset.bg0});
+if(HP[v]){$('#heroP').textContent=HP[v];$('#hl').setAttribute('href',v==='studio'?'#studio-s':'#locations')}
+var dh=$('.dh h2');if(dh)dh.textContent=v==='studio'?'5 напрямів. Тепло й увага до кожного.':'9 напрямів. Магія за кожними дверима.';
+$$('.door').forEach(function(d){var nm=(d.querySelector('.leaf b')||{}).textContent||d.getAttribute('aria-label')||'';d.style.display=(v==='studio'&&STU.indexOf(nm.trim())<0)?'none':''});
+var car=$('#carousel');if(car)car.scrollLeft=0;
+var r=$('input[name="location"][value="'+(v==='studio'?'Калинівка (вул. Незалежності, 52)':'Київ (вул. Зоологічна, 4А)')+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change'))}
+$$('.rvx').forEach(function(n){n.classList.remove('on');rio.unobserve(n);rio.observe(n)});
+tone(v==='wow'?'wow':v==='studio'?'stu':'teal');
+scrollTo({top:0,behavior:'instant'});upd()}
+function route(init){
+var h=location.hash.slice(1);if(h==='')h='hub';
+if(NAMES.indexOf(h)<0){if(curV===null)show('hub');return}
+if(h===curV)return;if(init){show(h);return}
+var w=$('#wipe');w.style.setProperty('--wc',WC[h]);w.classList.remove('go');void w.offsetWidth;w.classList.add('go');setTimeout(function(){show(h)},430)}
+addEventListener('hashchange',function(){route(false)});route(true);
+
+/* form */
+var F=$('#f'),E=$('#err');
+F.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(F.site.value)return;
+  if(!F.name.value.trim()||F.phone.value.replace(/\D/g,'').length<10){
+    E.textContent='Вкажіть ім’я та телефон: щонайменше 10 цифр.';
+    return;
+  }
+  if(!F.ok.checked){
+    E.textContent='Підтвердіть згоду на обробку даних.';
+    return;
+  }
+  E.textContent='';
+  var bt=F.querySelector('button[type=submit]');
+  bt.disabled=true;
+  bt.textContent='Надсилаємо…';
+  var loc=$('input[name="location"]:checked').value;
+  var ds=[].slice.call(F.querySelectorAll('input[name=dir]:checked')).map(function(i){return i.value});
+  fetch('/api/register',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      location:loc,
+      name:F.name.value.trim(),
+      phone:F.phone.value.trim(),
+      who:F.who.value,
+      age:F.age.value.trim(),
+      dirs:ds,
+      msg:F.msg.value.trim(),
+      site:F.site.value
+    })
+  }).then(function(r){
+    if(!r.ok)throw 0;
+    F.style.display='none';
+    $('#ok-details').textContent='Локація: '+loc+'. Ми напишемо вам найближчим часом.';
+    $('#ok').style.display='block';
+  }).catch(function(){
+    bt.disabled=false;
+    bt.textContent='Записатися на відкриття';
+    E.textContent='Не вдалося надіслати. Спробуйте ще раз або напишіть нам в Instagram.';
+  });
+});
+})();
+</script>
+</body>
+</html>
